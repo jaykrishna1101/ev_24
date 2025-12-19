@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grey Market Detection System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 20px; }
+        .container { max-width: 800px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #343a40; margin-bottom: 30px; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .section-title { margin-top: 20px; color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="text-center">🔍 Illegal Sales & Fraud Detector</h2>
+    <form action="/predict" method="POST">
+        
+        <div class="section-title">Transaction Info</div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Transaction Date & Time</label>
+                <input type="datetime-local" class="form-control" name="transaction_date" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Payment Method</label>
+                <select class="form-select" name="payment_method">
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Cryptocurrency">Cryptocurrency</option>
+                    <option value="Apple Pay">Apple Pay</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-title">Product & Pricing</div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" name="quantity" value="1" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Unit Price </label>
+                <input type="number" step="0.01" class="form-control" name="unit_price" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Total Amount </label>
+                <input type="number" step="0.01" class="form-control" name="total_amount" required>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <label class="form-label">Discount %</label>
+                <input type="number" step="0.1" class="form-control" name="discount_percentage" value="0">
+            </div>
+             <div class="col-md-6">
+                <div class="form-check mt-4">
+                    <input class="form-check-input" type="checkbox" name="discount_applied">
+                    <label class="form-check-label">Discount Coupon Applied?</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Customer & Logistics</div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Customer Age</label>
+                <input type="number" class="form-control" name="customer_age" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Country Code (e.g. US, IN)</label>
+                <input type="text" class="form-control" name="customer_location" required maxlength="2">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Order History Count</label>
+                <input type="number" class="form-control" name="customer_history_orders" value="0">
+            </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+             <div class="col-md-4">
+                <label class="form-label">Shipping Speed</label>
+                <select class="form-select" name="shipping_speed">
+                    <option value="Standard">Standard</option>
+                    <option value="Express">Express</option>
+                    <option value="Priority">Priority</option>
+                    <option value="Economy">Economy</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Shipping Cost</label>
+                <input type="number" step="0.01" class="form-control" name="shipping_cost" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Delivery Days</label>
+                <input type="number" class="form-control" name="delivery_time_days" required>
+            </div>
+        </div>
+
+        <div class="section-title text-danger">Risk Indicators (System Detected)</div>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="velocity_flag">
+                    <label class="form-check-label">High Velocity (Too many requests)</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="geolocation_mismatch">
+                    <label class="form-check-label">Geolocation Mismatch (IP vs Address)</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="device_fingerprint_new">
+                    <label class="form-check-label">New/Unknown Device Fingerprint</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="refund_requested">
+                    <label class="form-check-label">Refund Requested Previously</label>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 btn-lg">Analyze Transaction</button>
+    </form>
+</div>
+
+</body>
+</html>

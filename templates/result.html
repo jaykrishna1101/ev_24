@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .card { width: 500px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); border: none; }
+        .result-header { padding: 20px; text-align: center; color: white; border-radius: 5px 5px 0 0; }
+        .bg-danger { background-color: #dc3545 !important; }
+        .bg-success { background-color: #28a745 !important; }
+        .score { font-size: 3em; font-weight: bold; text-align: center; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="result-header bg-{{ alert_class }}">
+        <h3>Analysis Complete</h3>
+    </div>
+    <div class="card-body text-center">
+        <h4 class="mt-3">Verdict:</h4>
+        <h2 class="text-{{ alert_class }}">{{ result }}</h2>
+        
+        <p class="text-muted mt-3">Fraud Probability Score:</p>
+        <div class="score text-{{ alert_class }}">
+            {{ score }}%
+        </div>
+        
+        <a href="/" class="btn btn-outline-secondary mt-3">Check Another Transaction</a>
+    </div>
+</div>
+
+</body>
+</html>
